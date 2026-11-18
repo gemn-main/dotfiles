@@ -1,3 +1,7 @@
-2026/11/17-20:22:42.186 1b218 Reusing MANIFEST /home/user/.config/obsidian/IndexedDB/app_obsidian.md_0.indexeddb.leveldb/MANIFEST-000001
-2026/11/17-20:22:42.186 1b218 Recovering log #48
-2026/11/17-20:22:42.213 1b218 Reusing old log /home/user/.config/obsidian/IndexedDB/app_obsidian.md_0.indexeddb.leveldb/000048.log 
+2026/11/17-22:42:21.144 972a6 Reusing MANIFEST /home/user/.config/obsidian/IndexedDB/app_obsidian.md_0.indexeddb.leveldb/MANIFEST-000001
+2026/11/17-22:42:21.144 972a6 Recovering log #53
+2026/11/17-22:42:21.146 972a6 Reusing old log /home/user/.config/obsidian/IndexedDB/app_obsidian.md_0.indexeddb.leveldb/000053.log 
+2026/11/17-22:42:21.171 972c1 Compacting 1@1 + 1@2 files
+2026/11/17-22:42:21.194 972c1 Generated table #56@1: 4288 keys, 699886 bytes
+2026/11/17-22:42:21.194 972c1 Compacted 1@1 + 1@2 files => 699886 bytes
+2026/11/17-22:42:21.195 972c1 compacted to: files[ 0 0 1 0 0 0 0 ]

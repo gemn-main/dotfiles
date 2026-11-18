@@ -266,7 +266,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "f1_score",
+                "query": "SimpleImpute",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -287,7 +287,8 @@
               "title": "Bookmarks"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -396,7 +397,7 @@
       "bases:Создать новую базу": false
     }
   },
-  "active": "0d56bdf044f5c1dd",
+  "active": "aa04c715de152328",
   "lastOpenFiles": [
     "Gnu Linux/tresh/Без названия 2.md",
     "Gnu Linux/tresh/poly.md",
