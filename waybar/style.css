@@ -55,6 +55,23 @@ window#waybar {
     animation: pulse 2s infinite;
 }
 
+/* Pomodoro: работа - красный, перерыв - зелёный, пауза - приглушённый */
+#custom-pomodoro {
+    color: #f38ba8;
+    background-color: rgba(243, 139, 168, 0.15);
+    padding: 0 12px;
+    margin: 0 4px;
+}
+
+#custom-pomodoro.break {
+    color: #a6e3a1;
+    background-color: rgba(166, 227, 161, 0.15);
+}
+
+#custom-pomodoro.paused {
+    opacity: 0.5;
+}
+
 /* Часы - розовые (custom/clock: время + подсказка о пиковых часах DeepSeek) */
 #clock,
 #custom-clock {

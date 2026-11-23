@@ -7,7 +7,8 @@
     "hyprland/workspaces"
   ],
   "modules-center": [
-    "hyprland/window"
+    "hyprland/window",
+    "custom/pomodoro"
   ],
   "modules-right": [
     "custom/timeblock",
@@ -77,6 +78,16 @@
     "tooltip": false
   },
   
+  "custom/pomodoro": {
+    "exec": "~/.config/waybar/scripts/pomodoro.sh",
+    "interval": 1,
+    "return-type": "json",
+    "format": "{}",
+    "tooltip": true,
+    "on-click": "~/.config/waybar/scripts/pomodoro.sh toggle",
+    "on-click-right": "~/.config/waybar/scripts/pomodoro.sh set",
+    "on-click-middle": "~/.config/waybar/scripts/pomodoro.sh reset"
+  },
   "custom/clock": {
     "exec": "~/.config/waybar/scripts/clock-peak.sh",
     "interval": 1,
