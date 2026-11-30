@@ -75,6 +75,9 @@ case ${1:-status} in
       end=$(( now + left ))
     fi
     save ;;
+  start)
+    phase=work end=$(( now + work )) left=$work
+    save ;;
   reset)
     phase=work end=0 left=$work
     save ;;
