@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
-# pomodoro.sh — простой таймер Помодоро для Waybar.
-#   ЛКМ — старт/пауза, ПКМ — задать время (диалог yad), СКМ — сброс.
-#   По умолчанию 25 мин работа / 5 мин перерыв, фазы идут по кругу.
-#   Своё время: "pomodoro.sh set 40" без диалога или ПКМ по модулю.
-#   Состояние: scripts/.pomodoro.state (phase end left work)
+# pomodoro.sh — таймер Помодоро для Waybar.
+#   ЛКМ — старт/пауза; если время уже вышло — остановить переработку и
+#         переключиться на другую фазу (работа <-> отдых), таймер в паузе.
+#   ПКМ — задать длительности работы и отдыха (zenity, можно пустое оставить).
+#   СКМ — сброс (работа, пауза).
+#   По умолчанию 25 мин работа / 5 мин отдых. Фазы сами не переключаются:
+#   по нулю таймер уходит в минус и идёт, пока его не остановят.
+#   CLI: pomodoro.sh set [работа_мин] [отдых_мин]
+#   Состояние: scripts/.pomodoro.state (phase end left work brk)
 # Переменные для тестов: POMODORO_STATE, POMODORO_NOW, POMODORO_WORK, POMODORO_BREAK.
 set -u
 
@@ -14,40 +18,60 @@ BREAK=${POMODORO_BREAK:-300}
 now=${POMODORO_NOW:-$(date +%s)}
 
 load() {
-  phase=work end=0 left=0 work=$WORK
+  phase=work end=0 left=0 work=$WORK brk=$BREAK
   if [[ -r $STATE ]]; then
-    read -r phase end left work < "$STATE" || true
+    read -r phase end left work brk < "$STATE" || true
   fi
   [[ $phase == work || $phase == break ]] || phase=work
   [[ $end =~ ^[0-9]+$ ]] || end=0
-  [[ $left =~ ^[0-9]+$ ]] || left=$work
   [[ $work =~ ^[0-9]+$ ]] && (( work > 0 )) || work=$WORK
-  (( left <= 0 )) && left=$work
+  [[ $brk =~ ^[0-9]+$ ]] && (( brk > 0 )) || brk=$BREAK
+  [[ $left =~ ^[0-9]+$ ]] || left=0
+  (( left <= 0 )) && left=$(duration "$phase")
 }
 
-save() { printf '%s %s %s %s\n' "$phase" "$end" "$left" "$work" > "$STATE"; }
+save() { printf '%s %s %s %s %s\n' "$phase" "$end" "$left" "$work" "$brk" > "$STATE"; }
 
-duration() { if [[ $1 == work ]]; then echo "$work"; else echo "$BREAK"; fi; }
+duration() { if [[ $1 == work ]]; then echo "$work"; else echo "$brk"; fi; }
 
-prompt_minutes() {
-  local def=$(( work / 60 )) val=""
-  if command -v zenity >/dev/null 2>&1; then
-    val=$(zenity --entry --title=Pomodoro --text="Сколько минут работать?" \
-          --entry-text="$def" 2>/dev/null) || val=""
-  elif command -v rofi >/dev/null 2>&1; then
-    val=$(printf '%s\n' "$def" | rofi -dmenu -p "Минут:" 2>/dev/null) || val=""
+# Компактный ввод в стиле rofi: одно поле, текущее значение — как подсказка.
+prompt_value() { # $1 — подпись, $2 — текущее значение (мин)
+  printf '%s\n' "$2" | rofi -dmenu -l 1 -p "$1" \
+    -theme-str 'window { width: 20em; height: 140px; padding: 6px; }
+                listview { lines: 1; }
+                inputbar { padding: 12px; }' 2>/dev/null
+}
+
+# Диалог: сначала работа, потом отдых (Enter — оставить как есть).
+prompt_durations() {
+  local w b
+  if command -v rofi >/dev/null 2>&1; then
+    w=$(prompt_value "работа, мин" "$(( work / 60 ))") || return 0
+    [[ -z $w ]] && return 0
+    b=$(prompt_value "отдых, мин" "$(( brk / 60 ))") || return 0
+    [[ -z $b ]] && return 0
+    printf '%s|%s' "$w" "$b"
+  elif command -v zenity >/dev/null 2>&1; then
+    w=$(zenity --entry --title=Pomodoro --text="Работа, мин" \
+        --entry-text="$(( work / 60 ))" 2>/dev/null) || return 0
+    b=$(zenity --entry --title=Pomodoro --text="Отдых, мин" \
+        --entry-text="$(( brk / 60 ))" 2>/dev/null) || return 0
+    printf '%s|%s' "$w" "$b"
   fi
-  printf '%s' "$val"
 }
 
 load
 
 case ${1:-status} in
   toggle)
-    if (( end > 0 )); then          # идёт -> пауза
-      left=$(( end - now )); (( left < 0 )) && left=0; end=0
-    else                            # пауза -> старт
-      (( left <= 0 )) && left=$work
+    if (( end > 0 )); then
+      if (( now >= end )); then        # переработка -> дальше по фазам
+        if [[ $phase == work ]]; then phase=break; else phase=work; fi
+        left=$(duration "$phase"); end=0
+      else                             # идёт -> пауза
+        left=$(( end - now )); end=0
+      fi
+    else                               # пауза -> старт
       end=$(( now + left ))
     fi
     save ;;
@@ -55,43 +79,61 @@ case ${1:-status} in
     phase=work end=0 left=$work
     save ;;
   set)
-    mins=${2:-}
-    if [[ -z $mins ]]; then
-      mins=$(prompt_minutes)
+    if (( $# >= 2 )); then
+      w_min=${2:-} b_min=${3:-}
+    else
+      out=$(prompt_durations)
+      w_min=${out%%|*} b_min=${out#*|}
+      [[ $out == "$w_min" ]] && b_min=""
     fi
-    if [[ $mins =~ ^[0-9]+$ ]] && (( 10#$mins >= 1 && 10#$mins <= 600 )); then
-      work=$(( 10#$mins * 60 ))
-      phase=work left=$work end=$(( now + left ))
-      save
-    fi ;;
+    chg=0
+    if [[ $w_min =~ ^[0-9]+$ ]] && (( 10#$w_min >= 1 && 10#$w_min <= 600 )); then
+      work=$(( 10#$w_min * 60 )); chg=1
+    fi
+    if [[ $b_min =~ ^[0-9]+$ ]] && (( 10#$b_min >= 1 && 10#$b_min <= 600 )); then
+      brk=$(( 10#$b_min * 60 )); chg=1
+    fi
+    (( chg && end == 0 )) && left=$(duration "$phase")
+    save ;;
 esac
 
-# Догоняем переходы фаз, если модуль не тикал.
-changed=0
-if (( end > 0 )); then
-  while (( now >= end )); do
-    if [[ $phase == work ]]; then phase=break; else phase=work; fi
-    end=$(( end + $(duration "$phase") ))
-    changed=1
-  done
-  (( changed )) && save
-fi
+# Длительность -> MM:SS или H:MM:SS, с минусом для переработки.
+fmt_rem() {
+  local r=$1 sign="" out
+  if (( r < 0 )); then sign="-"; r=$(( -r )); fi
+  if (( r >= 3600 )); then
+    printf '%s%d:%02d:%02d' "$sign" $(( r / 3600 )) $(( (r % 3600) / 60 )) $(( r % 60 ))
+  else
+    printf '%s%02d:%02d' "$sign" $(( r / 60 )) $(( r % 60 ))
+  fi
+}
 
+over=0 running=0
 if (( end > 0 )); then
-  rem=$(( end - now )) running=1
+  rem=$(( end - now ))
+  running=1
+  (( rem < 0 )) && over=1
 else
-  rem=$left running=0
+  rem=$left
 fi
-(( rem < 0 )) && rem=0
 
-mm=$(( rem / 60 )) ss=$(( rem % 60 ))
 icon=$(printf '\uf017')
 [[ $phase == break ]] && icon=$(printf '\uf0f4')
-text="$icon $(printf '%02d:%02d' "$mm" "$ss")"
+time_str=$(fmt_rem "$rem")
+text="$icon $time_str"
+
 class=$phase
+(( over )) && class="$class over"
 (( running )) || class="$class paused"
 
-if (( running )); then hint="ЛКМ пауза"; else hint="ЛКМ старт"; fi
-tooltip="$phase $(printf '%02d:%02d' "$mm" "$ss") · $hint · ПКМ время · СКМ сброс"
+if (( over )); then
+  label="переработка $(fmt_rem $(( -rem )))"
+  hint="ЛКМ дальше"
+elif (( running )); then
+  label=$phase hint="ЛКМ пауза"
+else
+  label=$phase hint="ЛКМ старт"
+fi
+tooltip="$label · $hint · ПКМ время · СКМ сброс"
 
 printf '{"text": "%s", "tooltip": "%s", "class": "%s"}\n' "$text" "$tooltip" "$class"

@@ -72,6 +72,13 @@ window#waybar {
     opacity: 0.5;
 }
 
+/* время вышло, идёт переработка в минус */
+#custom-pomodoro.over {
+    color: #f9e2af;
+    background-color: rgba(249, 226, 175, 0.18);
+    opacity: 1;
+}
+
 /* Часы - розовые (custom/clock: время + подсказка о пиковых часах DeepSeek) */
 #clock,
 #custom-clock {
