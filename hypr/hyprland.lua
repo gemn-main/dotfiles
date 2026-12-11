@@ -29,7 +29,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("vicinae server")
     hl.exec_cmd("fcitx5 -d")
     -- hl.exec_cmd("hyprpaper")
-    -- hl.exec_cmd("hyprlock")
     -- hl.exec_cmd("systemctl --user start mpvpaper.service")
     hl.exec_cmd("waybar")
     hl.exec_cmd("[workspace 10 silent] corectrl")
@@ -187,8 +186,6 @@ hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("vicinae toggle"))
 
 -- Focus
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
--- SUPER + L was also used below for hyprlock in the original config.
--- The original last SUPER+L binding was hyprlock, so that effective behavior is kept.
 hl.bind(mainMod .. " + K", hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + J", hl.dsp.focus({ direction = "down" }))
 
@@ -204,7 +201,8 @@ hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("rofi -show drun"))
 -- Window management
 hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen())
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
+-- Локскрин: размытые обои + часы, по любой клавише — ввод пароля (Ctrl+L)
+hl.bind("CTRL + L", hl.dsp.exec_cmd("python3 " .. home .. "/.config/hypr/lockscreen/lockscreen.py"))
 
 -- =============================================================================
 -- WORKSPACES
