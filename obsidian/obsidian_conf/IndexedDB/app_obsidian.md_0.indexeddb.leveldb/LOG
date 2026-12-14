@@ -1,3 +1,6 @@
-2026/12/09-16:43:51.576 451c8 Reusing MANIFEST /home/user/.config/obsidian/IndexedDB/app_obsidian.md_0.indexeddb.leveldb/MANIFEST-000001
-2026/12/09-16:43:51.576 451c8 Recovering log #53
-2026/12/09-16:43:51.586 451c8 Reusing old log /home/user/.config/obsidian/IndexedDB/app_obsidian.md_0.indexeddb.leveldb/000053.log 
+2026/12/14-18:23:37.702 87258 Reusing MANIFEST /home/user/.config/obsidian/IndexedDB/app_obsidian.md_0.indexeddb.leveldb/MANIFEST-000001
+2026/12/14-18:23:37.702 87258 Recovering log #53
+2026/12/14-18:23:37.724 87258 Reusing old log /home/user/.config/obsidian/IndexedDB/app_obsidian.md_0.indexeddb.leveldb/000053.log 
+2026/12/14-18:24:37.755 87277 Level-0 table #59: started
+2026/12/14-18:24:37.785 87277 Level-0 table #59: 1399988 bytes OK
+2026/12/14-18:24:37.787 87277 Delete type=0 #53
