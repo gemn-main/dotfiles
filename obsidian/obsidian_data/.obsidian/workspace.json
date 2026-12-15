@@ -27,16 +27,30 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Gnu Linux/tresh/цензура.md",
+                "file": "Gnu Linux/tresh/plan.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "цензура"
+              "title": "plan"
+            }
+          },
+          {
+            "id": "8c199f45dfda004a",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "math.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "math"
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -200,11 +214,10 @@
       "bases:Создать новую базу": false
     }
   },
-  "active": "06c6ab8db5a4d540",
+  "active": "8c199f45dfda004a",
   "lastOpenFiles": [
-    "Gnu Linux/tresh/обход.md",
-    "tresh/m.md",
     "Gnu Linux/tresh/plan.md",
+    "math.md",
     "Gnu Linux/tresh/palan.md",
     "Gnu Linux/tresh/noutbock.md",
     "Gnu Linux/tresh/mails.md",
@@ -222,12 +235,13 @@
     "Gnu Linux/tresh/color.md",
     "Gnu Linux/tresh/api telegram.md",
     "Gnu Linux/tresh/api key.md",
-    "optuna_guide.md",
-    "lesson3.md",
-    "Без названия 1.md",
-    "c  c++/с/с/вложенные структуры.md",
-    "Gnu Linux/tresh/Без названия 1.md",
-    "Gnu Linux/tresh/Без названия 2.md",
+    "tresh/m.md",
+    "tresh/jupyter themes.md",
+    "tresh/galaktiki.md",
+    "tresh/color.md",
+    "tresh/books.md",
+    "tresh/api telegram.md",
+    "задачи leetcode/Problems.md",
     "images/Pasted image 20261114211507.png",
     "images/Pasted image 20261116201402.png",
     "images/Pasted image 20261116201337.png",
