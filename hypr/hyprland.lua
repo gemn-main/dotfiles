@@ -302,6 +302,3 @@ hl.bind(
     hl.dsp.exec_cmd("playerctl previous"),
     { locked = true }
 )
-
--- TEMP-XWAYLAND-RESTART (remove)
-hl.config({ xwayland = { enabled = false } })
