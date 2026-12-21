@@ -26,7 +26,9 @@ hl.monitor({
 -- Equivalent of exec-once: these run only when Hyprland starts.
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("vicinae server")
+    -- vicinae через systemd (auto-restart, управляемый перезапуск без перезагрузки ПК)
+    -- VICINAE-FIX: не откатывать этот блок и бинды ниже — см. ~/.local/bin/vicinae-enable
+    hl.exec_cmd(home .. "/.local/bin/vicinae-up")
     hl.exec_cmd("fcitx5 -d")
     -- hl.exec_cmd("hyprpaper")
     -- hl.exec_cmd("systemctl --user start mpvpaper.service")
@@ -182,7 +184,10 @@ hl.bind("SUPER + SHIFT + C", center_all_floating)
 -- =============================================================================
 
 -- Vicinae
-hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("vicinae toggle"))
+-- VICINAE-FIX: SUPER+S — открыть/закрыть launcher с самовосстановлением;
+-- SUPER+ALT+S — аварийный перезапуск только сервера vicinae.
+hl.bind(mainMod .. " + S", hl.dsp.exec_cmd(home .. "/.local/bin/vicinae-toggle"))
+hl.bind(mainMod .. " + ALT + S", hl.dsp.exec_cmd(home .. "/.local/bin/vicinae-restart"))
 
 -- Focus
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
