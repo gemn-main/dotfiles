@@ -2756,3 +2756,11 @@
 2026-12-22 15:08:54 Success.
 2026-12-22 15:08:54 Latest version is 1.15.1
 2026-12-22 15:08:54 App is up to date.
+2026-12-23 10:20:55 Loaded updated app /home/user/.config/obsidian/obsidian-1.15.1.asar
+2026-12-23 10:20:55 Checking for update using Github
+2026-12-23 10:20:56 Success.
+2026-12-23 10:20:56 Latest version is 1.16.2
+2026-12-23 10:20:56 Downloading update from https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/obsidian-1.16.2.asar.gz
+2026-12-23 10:20:58 Verifying hash & signature. Size= 8806486
+2026-12-23 10:20:58 Saving file
+2026-12-23 10:20:58 Update complete.
