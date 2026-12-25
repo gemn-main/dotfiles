@@ -17,7 +17,9 @@ import argparse
 import fcntl
 import cairo
 import hashlib
+import math
 import os
+import random
 import signal
 import sys
 import time
@@ -67,19 +69,19 @@ window { background-color: transparent; }
     font-family: "JetBrains Mono";
     font-size: 112px;
     font-weight: 200;
-    color: rgba(242, 238, 233, 1.0);
+    color: rgba(240, 246, 251, 1.0);
 }
 .date {
     font-family: "JetBrains Mono";
     font-size: 25px;
     font-weight: 300;
-    color: rgba(204, 198, 218, 0.85);
+    color: rgba(169, 219, 242, 0.88);
 }
 
 .card {
-    background-color: rgba(32, 38, 56, 0.92);
+    background-color: rgba(13, 32, 49, 0.94);
     border-radius: 20px;
-    border: 1px solid rgba(165, 185, 235, 0.22);
+    border: 1px solid rgba(169, 219, 242, 0.28);
     box-shadow: 0 22px 70px rgba(0, 0, 0, 0.55);
 }
 .card.error {
@@ -87,20 +89,20 @@ window { background-color: transparent; }
     background-color: rgba(46, 26, 34, 0.94);
 }
 
-.title { font-family: "JetBrains Mono"; font-size: 15px; color: rgba(212, 218, 238, 0.62); }
+.title { font-family: "JetBrains Mono"; font-size: 15px; color: rgba(180, 205, 222, 0.70); }
 
 .pw {
     font-family: "JetBrains Mono";
     font-size: 24px;
-    color: #F6F2EC;
+    color: #F0F6FB;
     background: transparent;
     border: none;
     box-shadow: none;
 }
 .pw:focus { outline: none; }
 
-.err  { font-family: "JetBrains Mono"; font-size: 13px; color: #FF8F8F; }
-.hint { font-family: "JetBrains Mono"; font-size: 12px; color: rgba(225, 225, 240, 0.38); }
+.err  { font-family: "JetBrains Mono"; font-size: 13px; color: #FF8A7A; }
+.hint { font-family: "JetBrains Mono"; font-size: 12px; color: rgba(190, 215, 232, 0.45); }
 """
 
 
@@ -113,6 +115,79 @@ def clock_strings(now=None):
         now.tm_mday,
     )
     return tm, date
+
+
+class SnowLayer(Gtk.DrawingArea):
+    """Медленный снегопад поверх фона локскрина (под часами и карточкой)."""
+
+    def __init__(self, width, height):
+        super().__init__()
+        self.w, self.h = width, height
+        self.set_size_request(width, height)
+        self.set_halign(Gtk.Align.FILL)
+        self.set_valign(Gtk.Align.FILL)
+        self.set_can_focus(False)
+        self._rng = random.Random(2027)
+        self._t = 0.0
+        scale = height / 2160.0
+        self._flakes = []
+        for _ in range(max(70, int(width * height / 56000))):
+            self._flakes.append(
+                {
+                    "x": self._rng.uniform(0, width),
+                    "y": self._rng.uniform(0, height),
+                    "r": max(0.8, self._rng.uniform(1.1, 4.4) * scale),
+                    "v": max(0.10, self._rng.uniform(0.30, 1.15) * scale),
+                    "a": self._rng.uniform(0.22, 0.72),
+                    "ph": self._rng.uniform(0, math.tau),
+                    "sw": self._rng.uniform(0.25, 0.8) * scale,
+                }
+            )
+        self._bokeh = []
+        for _ in range(14):
+            self._bokeh.append(
+                {
+                    "x": self._rng.uniform(0, width),
+                    "y": self._rng.uniform(0, height),
+                    "r": max(6.0, self._rng.uniform(7, 22) * scale),
+                    "v": max(0.04, self._rng.uniform(0.08, 0.28) * scale),
+                    "a": self._rng.uniform(0.07, 0.22),
+                    "ph": self._rng.uniform(0, math.tau),
+                    "sw": self._rng.uniform(0.2, 0.6) * scale,
+                }
+            )
+        self.connect("draw", self._on_draw)
+        GLib.timeout_add(40, self._tick)
+
+    def _tick(self):
+        self._t += 0.04
+        for group in (self._flakes, self._bokeh):
+            for f in group:
+                f["y"] += f["v"] * 2.0
+                f["x"] += math.sin(self._t * 0.55 + f["ph"]) * f["sw"] * 0.35
+                if f["y"] > self.h + f["r"] * 2:
+                    f["y"] = -f["r"] * 2
+                    f["x"] = self._rng.uniform(0, self.w)
+                if f["x"] > self.w + f["r"] * 2:
+                    f["x"] = -f["r"] * 2
+                elif f["x"] < -f["r"] * 2:
+                    f["x"] = self.w + f["r"] * 2
+        self.queue_draw()
+        return True
+
+    def _on_draw(self, _widget, cr):
+        for f in self._bokeh:
+            grad = cairo.RadialGradient(f["x"], f["y"], 0, f["x"], f["y"], f["r"])
+            grad.add_color_stop_rgba(0.0, 0.86, 0.94, 1.0, f["a"])
+            grad.add_color_stop_rgba(1.0, 0.86, 0.94, 1.0, 0.0)
+            cr.set_source(grad)
+            cr.arc(f["x"], f["y"], f["r"], 0, math.tau)
+            cr.fill()
+        for f in self._flakes:
+            cr.set_source_rgba(0.90, 0.96, 1.0, f["a"])
+            cr.arc(f["x"], f["y"], f["r"], 0, math.tau)
+            cr.fill()
+        return False
 
 
 class View:
@@ -153,6 +228,8 @@ class View:
 
         self.root = Gtk.Overlay()
         self.root.add(self.bg)
+        self.snow = SnowLayer(self.width, self.height)
+        self.root.add_overlay(self.snow)
 
         # --------------------------------------------------------- часы
         self.clock_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)

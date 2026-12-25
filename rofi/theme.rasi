@@ -1,11 +1,11 @@
 * {
-    /* Цветовая схема Nord */
-    bg:     #2E3440;
-    bg-alt: #3B4252;
-    fg:     #ECEFF4;
-    accent: #88C0D0;
-    urgent: #BF616A;
-    
+    /* Цветовая схема «Мандарин и иней» */
+    bg:     #0D2031;
+    bg-alt: #1A3A52;
+    fg:     #E8F1F8;
+    accent: #FF9F43;
+    urgent: #FF6B6B;
+
     /* Основные параметры */
     background-color:   @bg;
     text-color:         @fg;
@@ -13,12 +13,12 @@
     margin:             0;
     padding:            5px;
     width:              700px;
-	height:             450px;  
+	height:             450px;
 	location:           center;
-    
+
     /* Шрифт (проверьте, что Fira Code установлен) */
     font:               "Fira Code Bold 14";
-    
+
     /* Анимации */
     animation-speed:    0.2;
 }

@@ -34,7 +34,8 @@ hl.on("hyprland.start", function()
     -- hl.exec_cmd("systemctl --user start mpvpaper.service")
     hl.exec_cmd("waybar")
     hl.exec_cmd("[workspace 10 silent] corectrl")
-    hl.exec_cmd("swaybg -i " .. home .. "/Downloads/dark-abstract-3840x2160-18134.png")
+    hl.exec_cmd("swaybg -i " .. home .. "/.local/share/newyear/wallpaper.png")
+    hl.exec_cmd("python3 " .. home .. "/.local/share/newyear/snow-overlay.py")
 end)
 
 -- =============================================================================
@@ -54,10 +55,10 @@ hl.config({
     general = {
         gaps_in = 5,
         gaps_out = 20,
-        border_size = 0,
+        border_size = 2,
         col = {
-            active_border = "rgba(33ccffee)",
-            inactive_border = "rgba(595959aa)",
+            active_border = { colors = { "rgba(ff9f43ee)", "rgba(f7c65bee)" }, angle = 45 },
+            inactive_border = "rgba(2a4a63cc)",
         },
         resize_on_border = true,
         layout = "dwindle",
@@ -71,7 +72,7 @@ hl.config({
         shadow = {
             enabled = true,
             range = 10,
-            color = "rgba(212121ee)",
+            color = "rgba(06111cee)",
         },
 
         blur = {

@@ -1,4 +1,4 @@
-/* Основные настройки */
+/* Мандарин и иней — новогодняя тема Waybar (было: Catppuccin Mocha) */
 * {
     font-family: "JetBrains Mono Nerd Font", "Font Awesome 6 Free", sans-serif;
     font-size: 14px;
@@ -9,14 +9,14 @@
 
 /* Окно Waybar */
 window#waybar {
-    background-color: transparent;  
-    color: #ffffff;
+    background-color: transparent;
+    color: #e8f1f8;
     border-radius: 0;
 }
 
 /* Контейнеры модулей */
 .modules-left {
-    background-color: #1e1e2e;
+    background: linear-gradient(180deg, #15334a 0%, #0f2536 100%);
     margin: 5px 0 5px 5px;
     padding: 0 10px;
     border-radius: 16px;
@@ -36,36 +36,37 @@ window#waybar {
     border-radius: 16px;
 }
 
-/* Рабочие пространства - фиолетовые */
+/* Рабочие пространства — лампочки на гирлянде */
 #workspaces button {
     padding: 0 8px;
-    color: #cba6f7;
+    color: #a9dbf2;
     background: transparent;
     transition: all 0.3s ease;
 }
 
 #workspaces button.active {
-    color: #ffffff;
-    background-color: #cba6f7;
-    text-shadow: 0 0 5px rgba(203, 166, 247, 0.8);
+    color: #08131f;
+    background: linear-gradient(135deg, #ffa94d 0%, #f7c65b 100%);
+    text-shadow: none;
+    box-shadow: 0 0 10px rgba(255, 159, 67, 0.55);
 }
 
 #workspaces button.urgent {
-    color: #f38ba8;
-    animation: pulse 2s infinite;
+    color: #ff6b6b;
+    animation: pulse 1.6s infinite;
 }
 
-/* Pomodoro: работа - красный, перерыв - зелёный, пауза - приглушённый */
+/* Pomodoro: работа — мандарин, перерыв — хвоя, пауза — приглушённый */
 #custom-pomodoro {
-    color: #f38ba8;
-    background-color: rgba(243, 139, 168, 0.15);
+    color: #ff8a7a;
+    background-color: rgba(255, 138, 122, 0.15);
     padding: 0 12px;
     margin: 0 4px;
 }
 
 #custom-pomodoro.break {
-    color: #a6e3a1;
-    background-color: rgba(166, 227, 161, 0.15);
+    color: #63c39b;
+    background-color: rgba(99, 195, 155, 0.15);
 }
 
 #custom-pomodoro.paused {
@@ -74,81 +75,87 @@ window#waybar {
 
 /* время вышло, идёт переработка в минус */
 #custom-pomodoro.over {
-    color: #f9e2af;
-    background-color: rgba(249, 226, 175, 0.18);
+    color: #f7c65b;
+    background-color: rgba(247, 198, 91, 0.18);
     opacity: 1;
 }
 
-/* Часы - розовые (custom/clock: время + подсказка о пиковых часах DeepSeek) */
+/* Часы — золотые */
 #clock,
 #custom-clock {
-    color: #f5c2e7;
-    background-color: rgba(245, 194, 231, 0.15);
+    color: #f7c65b;
+    background-color: rgba(247, 198, 91, 0.15);
     padding: 0 12px;
     margin: 0 4px;
 }
 
-/* Сеть - синие */
+/* Таймблок — золотой */
+#custom-timeblock {
+    color: #f7c65b;
+    background-color: rgba(247, 198, 91, 0.12);
+    padding: 0 12px;
+    margin: 0 4px;
+}
+
+/* Сеть — иней */
 #network {
-    color: #89b4fa;
-    background-color: rgba(137, 180, 250, 0.15);
+    color: #a9dbf2;
+    background-color: rgba(169, 219, 242, 0.15);
     padding: 0 12px;
     margin: 0 4px;
 }
 
 #network.disconnected {
-    color: #f38ba8;
+    color: #ff6b6b;
 }
 
-/* Звук - зеленые */
+/* Звук — хвоя */
 #pulseaudio {
-    color: #a6e3a1;
-    background-color: rgba(166, 227, 161, 0.15);
+    color: #63c39b;
+    background-color: rgba(99, 195, 155, 0.15);
     padding: 0 12px;
     margin: 0 4px;
 }
 
 #pulseaudio.muted {
-    color: #f38ba8;
+    color: #ff6b6b;
 }
 
-/* CPU - оранжевые */
+/* CPU — мандарин */
 #cpu {
-    color: #fab387;
-    background-color: rgba(250, 179, 135, 0.15);
+    color: #ff9f43;
+    background-color: rgba(255, 159, 67, 0.15);
     padding: 0 12px;
     margin: 0 4px;
 }
 
-/* Память - желтые */
+/* Память — золото */
 #memory {
-    color: #f9e2af;
-    background-color: rgba(249, 226, 175, 0.15);
+    color: #f7c65b;
+    background-color: rgba(247, 198, 91, 0.15);
     padding: 0 12px;
     margin: 0 4px;
 }
 
-/* Температура - бирюзовые */
+/* Температура — иней */
 #temperature {
-    color: #94e2d5;
-    background-color: rgba(148, 226, 213, 0.15);
+    color: #a9dbf2;
+    background-color: rgba(169, 219, 242, 0.15);
     padding: 0 12px;
     margin: 0 4px;
 }
 
 #temperature.critical {
-    color: #f38ba8;
+    color: #ff6b6b;
 }
-
-
 
 /* Всплывающие подсказки */
 tooltip {
-    background: #1e1e2e;
-    border: 1px solid #585b70;
+    background: #0d2031;
+    border: 1px solid #2a4a63;
     border-radius: 12px;
     padding: 8px 12px;
-    color: #cdd6f4;
+    color: #e8f1f8;
 }
 
 /* Анимации */
@@ -160,34 +167,31 @@ tooltip {
 
 @keyframes blink {
     to {
-        background-color: #f38ba8;
-        color: #1e1e2e;
+        background-color: #ff6b6b;
+        color: #08131f;
     }
 }
-
 
 #custom-btc {
     padding: 0 10px;
     font-size: 13px;
-    color: #cdd6f4;
+    color: #c8d8e4;
     background: transparent;
 }
- 
+
 #custom-btc.up {
-    color: #a6e3a1;   /* зелёный — Catppuccin Green */
+    color: #63c39b;
 }
- 
+
 #custom-btc.down {
-    color: #f38ba8;   /* красный — Catppuccin Red */
+    color: #ff6b6b;
 }
- 
+
 #custom-btc.neutral {
-    color: #cdd6f4;   /* белый — Catppuccin Text */
+    color: #c8d8e4;
 }
- 
+
 #custom-btc.error {
-    color: #f38ba8;
+    color: #ff6b6b;
     opacity: 0.6;
 }
- 
-
