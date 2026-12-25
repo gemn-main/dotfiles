@@ -120,10 +120,8 @@ else
   rem=$left
 fi
 
-icon=$(printf '\uf017')
-[[ $phase == break ]] && icon=$(printf '\uf0f4')
 time_str=$(fmt_rem "$rem")
-text="$icon $time_str"
+text="$time_str"
 
 class=$phase
 (( over )) && class="$class over"

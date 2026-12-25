@@ -27,7 +27,15 @@
       "default": "",
       "active": "",
       "urgent": ""
+    },
+    "persistent-workspaces": {
+      "*": 4
     }
+  },
+
+  "hyprland/window": {
+    "format": "{}",
+    "max-length": 46
   },
 
   "custom/timeblock": {
@@ -44,15 +52,15 @@
    },*/
   
   "network": {
-    "format-wifi": "{essid}",
-    "format-ethernet": "Ethernet",
-    "format-disconnected": "󰤫Disconnected",
+    "format-wifi": "{essid}",
+    "format-ethernet": "Ethernet",
+    "format-disconnected": "Disconnected",
     "tooltip": false
   },
   
   "pulseaudio": {
-    "format": "{icon} {volume}%",
-    "format-muted": " Muted",
+    "format": "vol {volume}%",
+    "format-muted": "vol muted",
     "format-icons": {
       "default": ["", "", ""]
     },
@@ -63,18 +71,18 @@
   },
   
   "cpu": {
-    "format": " {usage}%",
+    "format": "cpu {usage}%",
     "tooltip": false
   },
   
   "memory": {
-    "format": "󱀤{used:0.1f}G",
+    "format": "mem {percentage}%",
     "tooltip": false
   },
   
   "temperature": {
     "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
-    "format": " {temperatureC}°C",
+    "format": "{temperatureC}°",
     "tooltip": false
   },
   

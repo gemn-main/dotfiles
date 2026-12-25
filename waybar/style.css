@@ -16,10 +16,10 @@ window#waybar {
 
 /* Контейнеры модулей */
 .modules-left {
-    background: linear-gradient(180deg, #15334a 0%, #0f2536 100%);
+    background-color: rgba(18, 41, 60, 0.94);
     margin: 5px 0 5px 5px;
-    padding: 0 10px;
-    border-radius: 16px;
+    padding: 0 8px;
+    border-radius: 13px;
 }
 
 .modules-center {
@@ -36,19 +36,37 @@ window#waybar {
     border-radius: 16px;
 }
 
-/* Рабочие пространства — лампочки на гирлянде */
+/* Заголовок активного окна — тёмная капсула по центру */
+#window {
+    color: #a7bccd;
+    background-color: rgba(13, 32, 49, 0.82);
+    border-radius: 13px;
+    padding: 4px 16px;
+    margin: 0;
+    font-size: 13px;
+}
+
+/* Рабочие пространства — как точки на панели из примера */
+#workspaces {
+    margin: 0;
+    padding: 0;
+}
+
 #workspaces button {
-    padding: 0 8px;
-    color: #a9dbf2;
+    padding: 0 5px;
+    min-width: 0;
+    font-size: 11px;
+    color: #7fa6bd;
     background: transparent;
+    box-shadow: none;
     transition: all 0.3s ease;
 }
 
 #workspaces button.active {
-    color: #08131f;
-    background: linear-gradient(135deg, #ffa94d 0%, #f7c65b 100%);
-    text-shadow: none;
-    box-shadow: 0 0 10px rgba(255, 159, 67, 0.55);
+    color: #ff9f43;
+    background: transparent;
+    text-shadow: 0 0 10px rgba(255, 159, 67, 0.9);
+    box-shadow: none;
 }
 
 #workspaces button.urgent {
@@ -58,8 +76,8 @@ window#waybar {
 
 /* Pomodoro: работа — мандарин, перерыв — хвоя, пауза — приглушённый */
 #custom-pomodoro {
-    color: #ff8a7a;
-    background-color: rgba(255, 138, 122, 0.15);
+    color: #ff9f43;
+    background-color: rgba(255, 159, 67, 0.15);
     padding: 0 12px;
     margin: 0 4px;
 }
@@ -80,13 +98,14 @@ window#waybar {
     opacity: 1;
 }
 
-/* Часы — золотые */
+/* Часы — сплошная золотая капсула, как в примере */
 #clock,
 #custom-clock {
-    color: #f7c65b;
-    background-color: rgba(247, 198, 91, 0.15);
+    color: #08131f;
+    background-color: #f7c65b;
     padding: 0 12px;
     margin: 0 4px;
+    font-weight: 700;
 }
 
 /* Таймблок — золотой */

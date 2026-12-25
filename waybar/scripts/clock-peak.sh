@@ -154,9 +154,8 @@ if [[ -n "$next" ]]; then
   tenths=$(( ((next - now) * 10 + 1800) / 3600 ))
 fi
 
-ICON=$(printf '\uf017')
 clock_text=$(date -d "@$now" +%H:%M)
-text="$ICON $clock_text"
+text="$clock_text"
 tooltip="${flag} $(( tenths / 10 )).$(( tenths % 10 ))h"
 
 printf '{"text": "%s", "tooltip": "%s", "class": "%s"}\n' "$text" "$tooltip" "$class"

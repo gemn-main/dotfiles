@@ -34,7 +34,7 @@ hl.on("hyprland.start", function()
     -- hl.exec_cmd("systemctl --user start mpvpaper.service")
     hl.exec_cmd("waybar")
     hl.exec_cmd("[workspace 10 silent] corectrl")
-    hl.exec_cmd("swaybg -i " .. home .. "/.local/share/newyear/wallpaper.png")
+    hl.exec_cmd(home .. "/.local/bin/newyear wallpaper-start")
     hl.exec_cmd("python3 " .. home .. "/.local/share/newyear/snow-overlay.py")
 end)
 
