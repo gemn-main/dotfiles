@@ -43,14 +43,29 @@
               "state": {
                 "file": "math.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
               "title": "math"
             }
+          },
+          {
+            "id": "ffd19a8b803f9425",
+            "type": "leaf",
+            "state": {
+              "type": "release-notes",
+              "state": {
+                "currentVersion": "1.16.2"
+              },
+              "icon": "lucide-book-up",
+              "title": "примечания к выпуску 1.16.2"
+            }
           }
         ],
-        "currentTab": 2
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -214,7 +229,7 @@
       "bases:Создать новую базу": false
     }
   },
-  "active": "a057b0e9f94dd7e4",
+  "active": "ffd19a8b803f9425",
   "lastOpenFiles": [
     "Pasted image 20261223172111.png",
     "Pasted image 20261223172101.png",
