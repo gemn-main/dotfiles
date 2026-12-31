@@ -65,7 +65,7 @@
             }
           }
         ],
-        "currentTab": 3
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -229,8 +229,9 @@
       "bases:Создать новую базу": false
     }
   },
-  "active": "ffd19a8b803f9425",
+  "active": "8c199f45dfda004a",
   "lastOpenFiles": [
+    "Без названия.md",
     "Pasted image 20261223172111.png",
     "Pasted image 20261223172101.png",
     "balagan.md",
@@ -266,7 +267,6 @@
     "images/Pasted image 20261116201154.png",
     "images/Pasted image 20261116201120.png",
     "images/Pasted image 20261116201107.png",
-    "images/Pasted image 20261116201021.png",
     "Без названия",
     "bis/polymarket/poly_base.canvas",
     "bis/polymarket/polytem.canvas",
